@@ -138,7 +138,7 @@ async def handle_ai_chat(message: types.Message):
     await bot.send_chat_action(chat_id=message.chat.id, action="typing")
     try:
         response = await ai_client.aio.models.generate_content(
-            model="gemini-2.5-flash",
+            model="gemini-3.5-flash-lite",
             contents=message.text,
         )
         await message.answer(response.text)
